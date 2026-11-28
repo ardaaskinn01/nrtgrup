@@ -8,6 +8,8 @@ class AppFormatters {
     decimalDigits: 2,
   );
 
+  static final NumberFormat _amountFormatter = NumberFormat.decimalPattern('tr_TR');
+
   static final DateFormat _dateFormatter = DateFormat('dd.MM.yyyy', 'tr_TR');
   static final DateFormat _longDateFormatter = DateFormat('d MMMM yyyy', 'tr_TR');
   static final DateFormat _dayNameFormatter = DateFormat('EEEE', 'tr_TR');
@@ -18,6 +20,11 @@ class AppFormatters {
   /// Örn: 1234.56 -> "₺ 1.234,56"
   static String formatCurrency(num amount) {
     return _currencyFormatter.format(amount);
+  }
+
+  /// Örn: 1234.56 -> "1.234,56" veya "1.234"
+  static String formatAmount(num amount) {
+    return _amountFormatter.format(amount);
   }
 
   /// Örn: "24.11.2026"

@@ -97,6 +97,8 @@ final overallBalanceProvider = Provider<AsyncValue<BalanceSummary>>((ref) {
   return transactionsAsync.whenData((list) {
     double totalIncome = 0;
     double totalExpense = 0;
+    double cashIncome = 0;
+    double cashExpense = 0;
     double monthIncome = 0;
     double monthExpense = 0;
     double todayIncome = 0;
@@ -107,9 +109,11 @@ final overallBalanceProvider = Provider<AsyncValue<BalanceSummary>>((ref) {
     for (final tx in list) {
       final isThisMonth = tx.date.year == now.year && tx.date.month == now.month;
       final isToday = isThisMonth && tx.date.day == now.day;
+      final isCheque = tx.paymentMethod == PaymentMethod.checkNote;
 
       if (tx.isIncome) {
         totalIncome += tx.amount;
+        if (!isCheque) cashIncome += tx.amount;
         if (isThisMonth) monthIncome += tx.amount;
         if (isToday) {
           todayIncome += tx.amount;
@@ -117,6 +121,7 @@ final overallBalanceProvider = Provider<AsyncValue<BalanceSummary>>((ref) {
         }
       } else {
         totalExpense += tx.amount;
+        if (!isCheque) cashExpense += tx.amount;
         if (isThisMonth) monthExpense += tx.amount;
         if (isToday) {
           todayExpense += tx.amount;
@@ -125,9 +130,12 @@ final overallBalanceProvider = Provider<AsyncValue<BalanceSummary>>((ref) {
       }
     }
 
-    final netBalance = totalIncome - totalExpense;
+    // Kasadaki Nakit: Nakit defterindeki net bakiye (Nakit Gelir - Nakit Gider)
+    final cashBalance = cashIncome - cashExpense;
+    // Kasadaki Çek: Kasada aktif olarak bekleyen tahsil edilmemiş çeklerin toplamı
     final chequeBalance = inHandCheques.fold<double>(0.0, (sum, c) => sum + c.amount);
-    final cashBalance = netBalance - chequeBalance;
+    // TOPLAM KASA VARLIĞI: Kasadaki Nakit + Kasadaki Çekler
+    final netBalance = cashBalance + chequeBalance;
 
     return BalanceSummary(
       totalIncome: totalIncome,

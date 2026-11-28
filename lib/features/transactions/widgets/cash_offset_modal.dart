@@ -40,6 +40,18 @@ class _CashOffsetModalState extends ConsumerState<CashOffsetModal> {
   bool _isLoading = false;
 
   @override
+  void initState() {
+    super.initState();
+    // İlk açılışta mevcut nakit bakiyesini forma hazırla
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final summary = ref.read(overallBalanceProvider).value;
+      if (summary != null && _cashController.text.isEmpty) {
+        _cashController.text = AppFormatters.formatAmount(summary.cashBalance);
+      }
+    });
+  }
+
+  @override
   void dispose() {
     _cashController.dispose();
     _noteController.dispose();
@@ -60,7 +72,7 @@ class _CashOffsetModalState extends ConsumerState<CashOffsetModal> {
     });
   }
 
-  Future<void> _submit(double currentBalance) async {
+  Future<void> _submit(double currentCashBalance) async {
     if (!_formKey.currentState!.validate()) return;
 
     final targetCash = AppFormatters.parseAmount(_cashController.text) ?? 0.0;
@@ -76,7 +88,8 @@ class _CashOffsetModalState extends ConsumerState<CashOffsetModal> {
     }
 
     final targetTotal = targetCash + targetChequesTotal;
-    final diff = targetTotal - currentBalance;
+    // Nakit farkı hesaplanır (çekler portföyde replaceInHandCheques ile eşitlenir)
+    final diff = targetCash - currentCashBalance;
 
     setState(() => _isLoading = true);
 
@@ -86,13 +99,13 @@ class _CashOffsetModalState extends ConsumerState<CashOffsetModal> {
       // 1. Önce kasadaki çek portföyünü girilen gerçek çek listesi ile değiştir
       await ref.read(chequeRepositoryProvider).replaceInHandCheques(chequeAmounts, now);
 
-      // 2. Toplam bakiyede fark varsa Gelir/Gider defterine offset kaydı at
+      // 2. Nakit kasasında fark varsa Gelir/Gider defterine nakit düzeltme kaydı at
       if (diff.abs() >= 0.01) {
         final isIncome = diff > 0;
         final note = _noteController.text.trim();
         final desc = note.isNotEmpty
-            ? 'Kasa Eşitleme: $note (Nakit: ${AppFormatters.formatCurrency(targetCash)}, ${chequeAmounts.length} Çek: ${AppFormatters.formatCurrency(targetChequesTotal)})'
-            : 'Kasa Eşitleme (Nakit: ${AppFormatters.formatCurrency(targetCash)}, ${chequeAmounts.length} Çek: ${AppFormatters.formatCurrency(targetChequesTotal)})';
+            ? 'Kasa Nakit Eşitleme: $note (Nakit: ${AppFormatters.formatCurrency(targetCash)})'
+            : 'Kasa Nakit Eşitleme (Nakit: ${AppFormatters.formatCurrency(targetCash)})';
 
         final tx = AppTransaction(
           amount: diff.abs(),
@@ -138,7 +151,9 @@ class _CashOffsetModalState extends ConsumerState<CashOffsetModal> {
         : MediaQuery.of(context).viewPadding.bottom + 24;
     final balanceAsync = ref.watch(overallBalanceProvider);
     final summary = balanceAsync.value;
-    final currentBalance = summary?.netBalance ?? 0.0;
+    final currentCashBalance = summary?.cashBalance ?? 0.0;
+    final currentChequeBalance = summary?.chequeBalance ?? 0.0;
+    final currentTotalBalance = summary?.netBalance ?? 0.0;
     final theme = Theme.of(context);
 
     return GestureDetector(
@@ -172,7 +187,7 @@ class _CashOffsetModalState extends ConsumerState<CashOffsetModal> {
               const SizedBox(height: 14),
 
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
                   color: AppTheme.primaryOrange.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
@@ -180,20 +195,55 @@ class _CashOffsetModalState extends ConsumerState<CashOffsetModal> {
                     color: AppTheme.primaryOrange.withValues(alpha: 0.3),
                   ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Column(
                   children: [
-                    const Text(
-                      'Mevcut Sistem Bakiyesi:',
-                      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Mevcut Nakit:',
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                        ),
+                        Text(
+                          AppFormatters.formatCurrency(currentCashBalance),
+                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                        ),
+                      ],
                     ),
-                    Text(
-                      AppFormatters.formatCurrency(currentBalance),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 15,
-                        color: AppTheme.primaryOrange,
-                      ),
+                    const SizedBox(height: 4),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Mevcut Çek Portföyü:',
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                        ),
+                        Text(
+                          AppFormatters.formatCurrency(currentChequeBalance),
+                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                        ),
+                      ],
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 6),
+                      child: Divider(height: 1),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Toplam Kasa Varlığı:',
+                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                        ),
+                        Text(
+                          AppFormatters.formatCurrency(currentTotalBalance),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
+                            color: AppTheme.primaryOrange,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -275,7 +325,7 @@ class _CashOffsetModalState extends ConsumerState<CashOffsetModal> {
                   Expanded(
                     flex: 2,
                     child: ElevatedButton.icon(
-                      onPressed: _isLoading ? null : () => _submit(currentBalance),
+                      onPressed: _isLoading ? null : () => _submit(currentCashBalance),
                       icon: _isLoading
                           ? const SizedBox(
                               height: 18,
