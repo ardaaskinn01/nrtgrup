@@ -84,7 +84,13 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     // Yönlendirme: Kullanıcı varsa rolüne göre dashboard veya personalHome'a, yoksa login ekranına
     final user = authService.currentUser;
     if (user != null) {
-      final isAdmin = await authService.isAdmin();
+      bool isAdmin = false;
+      try {
+        isAdmin = await authService.isAdmin().timeout(
+          const Duration(seconds: 3),
+          onTimeout: () => false,
+        );
+      } catch (_) {}
       if (!mounted) return;
       context.go(isAdmin ? AppConstants.dashboardRoute : AppConstants.personalHomeRoute);
     } else {

@@ -11,10 +11,15 @@ class AppConstants {
   static const String defaultAdminEmail = 'yönetici@example.com';
 
   // Supabase Configuration (.env üzerinden yüklenir)
-  static String get supabaseUrl => dotenv.env['NEXT_PUBLIC_SUPABASE_URL'] ?? '';
-  static String get supabaseAnonKey => dotenv.env['NEXT_PUBLIC_SUPABASE_ANON_KEY'] ?? '';
-  static String get workPhotosBucket => dotenv.env['SUPABASE_WORK_PHOTOS_BUCKET'] ?? 'customer-photos';
-  static String get staffTransactionPin => dotenv.env['STAFF_TRANSACTION_PIN'] ?? '1977';
+  static String get supabaseUrl =>
+      dotenv.isInitialized ? (dotenv.env['NEXT_PUBLIC_SUPABASE_URL'] ?? '') : '';
+  static String get supabaseAnonKey =>
+      dotenv.isInitialized ? (dotenv.env['NEXT_PUBLIC_SUPABASE_ANON_KEY'] ?? '') : '';
+  static String get workPhotosBucket => dotenv.isInitialized
+      ? (dotenv.env['SUPABASE_WORK_PHOTOS_BUCKET'] ?? 'customer-photos')
+      : 'customer-photos';
+  static String get staffTransactionPin =>
+      dotenv.isInitialized ? (dotenv.env['STAFF_TRANSACTION_PIN'] ?? '1977') : '1977';
 
   // Asset Paths
   static const String anaLogo = 'assets/analogo.jpeg';

@@ -11,7 +11,7 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
   bool _initialized = false;
 
-  Future<void> init() async {
+  Future<void> init({bool requestPermission = false}) async {
     if (_initialized || kIsWeb) return;
 
     try {
@@ -21,33 +21,47 @@ class NotificationService {
       debugPrint('Timezone init warning: $e');
     }
 
-    const androidSettings = AndroidInitializationSettings('@mipmap/launcher_icon');
-    const iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
-    );
+    try {
+      const androidSettings = AndroidInitializationSettings('@mipmap/launcher_icon');
+      const iosSettings = DarwinInitializationSettings(
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
+      );
 
-    const initSettings = InitializationSettings(
-      android: androidSettings,
-      iOS: iosSettings,
-    );
+      const initSettings = InitializationSettings(
+        android: androidSettings,
+        iOS: iosSettings,
+      );
 
-    await _plugin.initialize(initSettings);
+      await _plugin.initialize(initSettings);
+      _initialized = true;
 
-    // Android 13+ ve iOS izinlerini iste
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      final androidPlugin =
-          _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
-      await androidPlugin?.requestNotificationsPermission();
-      await androidPlugin?.requestExactAlarmsPermission();
-    } else if (defaultTargetPlatform == TargetPlatform.iOS) {
-      final iosPlugin =
-          _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
-      await iosPlugin?.requestPermissions(alert: true, badge: true, sound: true);
+      if (requestPermission) {
+        await requestPermissionsSafe();
+      }
+    } catch (e) {
+      debugPrint('NotificationService init warning: $e');
     }
+  }
 
-    _initialized = true;
+  /// İzin istemeyi UI açıldıktan sonra güvenli şekilde yapar; reddedilirse çökmez.
+  Future<void> requestPermissionsSafe() async {
+    if (kIsWeb) return;
+    try {
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        final androidPlugin =
+            _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+        await androidPlugin?.requestNotificationsPermission();
+        await androidPlugin?.requestExactAlarmsPermission();
+      } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+        final iosPlugin =
+            _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+        await iosPlugin?.requestPermissions(alert: true, badge: true, sound: true);
+      }
+    } catch (e) {
+      debugPrint('Notification permission warning: $e');
+    }
   }
 
   /// Yapılacaklar listesini alır; bekleyen (tamamlanmamış) ve tarihi gelmemiş/bugünkü görevler

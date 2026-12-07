@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +19,16 @@ import 'firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Global hata yakalayıcılar: Beklenmedik hatalarda uygulamanın açılışta çökmesini önler
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    debugPrint('FlutterError: ${details.exceptionAsString()}');
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    debugPrint('PlatformError: $error');
+    return true;
+  };
+
   // .env dosyasını yükle
   try {
     await dotenv.load(fileName: '.env');
@@ -31,17 +43,17 @@ void main() async {
     debugPrint('Date formatting init error: $e');
   }
 
-  // Firebase Başlatma
+  // Firebase Başlatma (zaman aşımı korumalı)
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
-    );
+    ).timeout(const Duration(seconds: 5));
     debugPrint('Firebase başarıyla başlatıldı.');
   } catch (e) {
     debugPrint('Firebase başlatma uyarısı: $e');
   }
 
-  // Supabase Başlatma (Storage için)
+  // Supabase Başlatma (zaman aşımı korumalı)
   try {
     final supabaseUrl = AppConstants.supabaseUrl;
     final supabaseAnonKey = AppConstants.supabaseAnonKey;
@@ -49,7 +61,7 @@ void main() async {
       await Supabase.initialize(
         url: supabaseUrl,
         publishableKey: supabaseAnonKey,
-      );
+      ).timeout(const Duration(seconds: 5));
       debugPrint('Supabase Storage başarıyla başlatıldı.');
     } else {
       debugPrint('Supabase .env bilgileri eksik.');
@@ -58,14 +70,12 @@ void main() async {
     debugPrint('Supabase başlatma hatası: $e');
   }
 
-  // SharedPreferences başlatma
-  final prefs = await SharedPreferences.getInstance();
-
-  // Lokal bildirim servisini başlat
+  // SharedPreferences başlatma (hata durumunda uygulama çökmesin)
+  SharedPreferences? prefs;
   try {
-    await NotificationService.instance.init();
+    prefs = await SharedPreferences.getInstance().timeout(const Duration(seconds: 3));
   } catch (e) {
-    debugPrint('Bildirim servisi uyarısı: $e');
+    debugPrint('SharedPreferences başlatma uyarısı: $e');
   }
 
   runApp(
@@ -76,6 +86,11 @@ void main() async {
       child: const NrtApp(),
     ),
   );
+
+  // İlk frame çizildikten sonra lokal bildirim servisini arka planda başlat (açılışı bloklamaz)
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(NotificationService.instance.init(requestPermission: true));
+  });
 }
 
 class NrtApp extends ConsumerWidget {

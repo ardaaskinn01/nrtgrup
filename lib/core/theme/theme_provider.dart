@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
-  throw UnimplementedError('Initialize this in main() and override in ProviderScope');
+final sharedPreferencesProvider = Provider<SharedPreferences?>((ref) {
+  return null;
 });
 
 class ThemeNotifier extends StateNotifier<ThemeMode> {
-  final SharedPreferences _prefs;
+  final SharedPreferences? _prefs;
   static const _themeKey = 'theme_mode_preference';
 
   ThemeNotifier(this._prefs) : super(ThemeMode.dark) {
@@ -15,7 +15,7 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
   }
 
   void _loadTheme() {
-    final themeStr = _prefs.getString(_themeKey);
+    final themeStr = _prefs?.getString(_themeKey);
     if (themeStr != null) {
       if (themeStr == 'light') {
         state = ThemeMode.light;
@@ -49,7 +49,7 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
         themeStr = 'system';
         break;
     }
-    _prefs.setString(_themeKey, themeStr);
+    _prefs?.setString(_themeKey, themeStr);
   }
 }
 
