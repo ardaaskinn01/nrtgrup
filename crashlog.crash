@@ -1,0 +1,219 @@
+Incident Identifier: 2E0F2A65-1E7F-4003-9619-9136C0460E13
+Distributor ID:      com.apple.TestFlight
+Hardware Model:      iPhone14,7
+Process:             Runner [1257]
+Path:                /private/var/containers/Bundle/Application/7986B3C7-FA30-4B5F-8C12-16C85484DFBE/Runner.app/Runner
+Identifier:          com.aasoft.mounjaro
+Version:             1.0.3 (4)
+AppStoreTools:       27C47
+AppVariant:          1:iPhone14,7:27
+Beta:                YES
+Code Type:           ARM-64 (Native)
+Role:                Foreground
+Parent Process:      launchd [1]
+Coalition:           com.aasoft.mounjaro [16289]
+
+Date/Time:           2026-12-08 11:26:57.7658 +0300
+Launch Time:         2026-12-08 11:26:57.4622 +0300
+OS Version:          iPhone OS 27.2.1 (24B156)
+Release Type:        User
+Baseband Version:    6.00.10
+Report Version:      104
+
+Exception Type:  EXC_BREAKPOINT (SIGTRAP)
+Exception Codes: 0x0000000000000001, 0x00000001918072d8
+Termination Reason: SIGNAL 5 Trace/BPT trap: 5
+Terminating Process: exc handler [1257]
+
+Triggered by Thread:  0
+
+
+Thread 0 name:
+Thread 0 Crashed:
+0   UIKitCore                     	0x00000001918072d8 ___UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption_block_invoke + 700 (:-1)
+1   libdispatch.dylib             	0x00000001baddbfb4 _dispatch_client_callout + 16 (:-1)
+2   libdispatch.dylib             	0x00000001badc4b60 _dispatch_once_callout + 32 (:-1)
+3   UIKitCore                     	0x00000001906c09a0 -[UIApplication workspace:didCreateScene:withTransitionContext:completion:] + 324 (:-1)
+4   UIKitCore                     	0x0000000190ce4fb4 -[UIApplicationSceneClientAgent scene:didInitializeWithEvent:completion:] + 288 (:-1)
+5   FrontBoardServices            	0x00000001b46f9224 __95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke + 364 (:-1)
+6   FrontBoardServices            	0x00000001b46dfd54 -[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:] + 128 (:-1)
+7   FrontBoardServices            	0x00000001b46f8668 -[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:] + 420 (:-1)
+8   FrontBoardServices            	0x00000001b46f74d4 __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.349 + 252 (:-1)
+9   FrontBoardServices            	0x00000001b46e0458 -[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] + 168 (:-1)
+10  FrontBoardServices            	0x00000001b46f76ec -[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:] + 480 (:-1)
+11  FrontBoardServices            	0x00000001b46f73b4 __92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke_2 + 268 (:-1)
+12  FrontBoardServices            	0x00000001b46e0458 -[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] + 168 (:-1)
+13  libdispatch.dylib             	0x00000001baddbfb4 _dispatch_client_callout + 16 (:-1)
+14  libdispatch.dylib             	0x00000001badc6d34 _dispatch_block_invoke_direct + 224 (:-1)
+15  BoardServices                 	0x000000019b8328c4 __BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ + 52 (:-1)
+16  BoardServices                 	0x000000019b832724 -[BSServiceMainRunLoopQueue _performNextFromRunLoopSource] + 212 (:-1)
+17  BoardServices                 	0x000000019b832724 BSServiceMainRunLoopSourceHandler + 232 (:-1)
+18  CoreFoundation                	0x000000018c4a5db4 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ + 28 (:-1)
+19  CoreFoundation                	0x000000018c4a5d28 __CFRunLoopDoSource0 + 192 (:-1)
+20  CoreFoundation                	0x000000018c4872cc __CFRunLoopDoSources0 + 432 (:-1)
+21  CoreFoundation                	0x000000018c486374 __CFRunLoopRun + 416 (:-1)
+22  CoreFoundation                	0x000000018c4877e4 _CFRunLoopRunSpecificWithOptions + 344 (:-1)
+23  GraphicsServices              	0x0000000238ce0f24 GSEventRunModal + 120 (:-1)
+24  UIKitCore                     	0x000000019065caa4 UIApplicationMain + 336 (:-1)
+25  UIKitCore                     	0x00000001908f3a30 UIApplicationMain(_:_:_:_:) + 104 (:-1)
+26  Runner                        	0x00000001041243c0 specialized static UIApplicationDelegate.main() + 28 (/<compiler-generated>:5)
+27  Runner                        	0x00000001041243c0 static AppDelegate.$main() + 28 (AppDelegate.swift:0)
+28  Runner                        	0x00000001041243c0 main + 120
+29  dyld                          	0x000000018c2d8524 start + 6488 (:-1)
+
+Thread 1:
+
+Thread 2 name:
+Thread 2:
+0   CoreFoundation                	0x000000018c457d30 __CFSearchStringROM + 100 (:-1)
+1   CoreFoundation                	0x000000018c457360 __CFStringCreateImmutableFunnel3 + 536 (:-1)
+2   Foundation                    	0x000000018c937f60 +[NSString stringWithUTF8String:] + 72 (:-1)
+3   AXCoreUtilities               	0x00000001959468e0 -[AXBinaryMonitor _loadedImagePathsMatchingName:] + 144 (:-1)
+4   AXCoreUtilities               	0x000000019591fab8 __52-[AXBinaryMonitor _processLoadedImagesMatchingName:]_block_invoke + 32 (:-1)
+5   libdispatch.dylib             	0x00000001badc1ccc _dispatch_call_block_and_release + 32 (:-1)
+6   libdispatch.dylib             	0x00000001baddbfb4 _dispatch_client_callout + 16 (:-1)
+7   libdispatch.dylib             	0x00000001badca87c _dispatch_continuation_invoke_inline + 240 (:-1)
+8   libdispatch.dylib             	0x00000001badca87c _dispatch_continuation_pop_inline + 276 (:-1)
+9   libdispatch.dylib             	0x00000001badca87c _dispatch_lane_drain + 604 (:-1)
+10  libdispatch.dylib             	0x00000001badca87c _dispatch_lane_serial_drain + 644 (:-1)
+11  libdispatch.dylib             	0x00000001badcb470 _dispatch_lane_invoke2 + 56 (:-1)
+12  libdispatch.dylib             	0x00000001badcb470 _dispatch_queue_class_invoke + 264 (:-1)
+13  libdispatch.dylib             	0x00000001badcb470 _dispatch_lane_invoke + 312 (:-1)
+14  libdispatch.dylib             	0x00000001badd5c8c _dispatch_root_queue_drain_deferred_wlh + 248 (:-1)
+15  libdispatch.dylib             	0x00000001badd56b0 _dispatch_wlh_worker_thread + 28 (:-1)
+16  libdispatch.dylib             	0x00000001badd56b0 _dispatch_workloop_worker_thread + 640 (:-1)
+17  libsystem_pthread.dylib       	0x000000018c38c238 _pthread_wqthread + 292 (:-1)
+18  libsystem_pthread.dylib       	0x000000018c38b910 start_wqthread + 8 (:-1)
+
+Thread 3:
+
+Thread 4 name:
+Thread 4:
+0   libsystem_kernel.dylib        	0x0000000248395134 __ulock_wait + 8 (:-1)
+1   libdispatch.dylib             	0x00000001badf9044 _dispatch_thread_main_event_wait_slow.cold.1 + 40 (:-1)
+2   libdispatch.dylib             	0x00000001badc3ac4 _dispatch_thread_main_event_wait_slow + 64 (:-1)
+3   libdispatch.dylib             	0x00000001badd24e0 _dispatch_thread_main_event_wait + 24 (:-1)
+4   libdispatch.dylib             	0x00000001badd24e0 __DISPATCH_WAIT_FOR_QUEUE__ + 532 (:-1)
+5   libdispatch.dylib             	0x00000001badd1fcc _dispatch_sync_f_slow + 144 (:-1)
+6   AXCoreUtilities               	0x00000001959248c8 AXPerformBlockSynchronouslyOnMainThread + 84 (:-1)
+7   libdispatch.dylib             	0x00000001badc1ccc _dispatch_call_block_and_release + 32 (:-1)
+8   libdispatch.dylib             	0x00000001baddbfb4 _dispatch_client_callout + 16 (:-1)
+9   libdispatch.dylib             	0x00000001badc6450 _dispatch_continuation_invoke_inline + 240 (:-1)
+10  libdispatch.dylib             	0x00000001badc6450 _dispatch_queue_override_invoke + 784 (:-1)
+11  libdispatch.dylib             	0x00000001badd49f8 _dispatch_continuation_pop_inline + 100 (:-1)
+12  libdispatch.dylib             	0x00000001badd49f8 _dispatch_root_queue_drain + 640 (:-1)
+13  libdispatch.dylib             	0x00000001badd50e4 _dispatch_worker_thread2 + 196 (:-1)
+14  libsystem_pthread.dylib       	0x000000018c38c1fc _pthread_wqthread + 232 (:-1)
+15  libsystem_pthread.dylib       	0x000000018c38b910 start_wqthread + 8 (:-1)
+
+Thread 5 name:
+Thread 5:
+0   CoreFoundation                	0x000000018c4504d4 _CFRelease + 592 (:-1)
+1   AXCoreUtilities               	0x000000019593f7c4 -[AXCodeLoader _accessibilityCodeItemMatchingName:type:path:] + 268 (:-1)
+2   AXCoreUtilities               	0x000000019593f98c -[AXCodeLoader _associateAccessibilityCodeItemWithLoadedCodeItem:] + 200 (:-1)
+3   AXCoreUtilities               	0x000000019593e560 __36-[AXCodeLoader _addTrackedCodeItem:]_block_invoke + 152 (:-1)
+4   libdispatch.dylib             	0x00000001badc1ccc _dispatch_call_block_and_release + 32 (:-1)
+5   libdispatch.dylib             	0x00000001baddbfb4 _dispatch_client_callout + 16 (:-1)
+6   libdispatch.dylib             	0x00000001badca87c _dispatch_continuation_invoke_inline + 240 (:-1)
+7   libdispatch.dylib             	0x00000001badca87c _dispatch_continuation_pop_inline + 276 (:-1)
+8   libdispatch.dylib             	0x00000001badca87c _dispatch_lane_drain + 604 (:-1)
+9   libdispatch.dylib             	0x00000001badca87c _dispatch_lane_serial_drain + 644 (:-1)
+10  libdispatch.dylib             	0x00000001badcb470 _dispatch_lane_invoke2 + 56 (:-1)
+11  libdispatch.dylib             	0x00000001badcb470 _dispatch_queue_class_invoke + 264 (:-1)
+12  libdispatch.dylib             	0x00000001badcb470 _dispatch_lane_invoke + 312 (:-1)
+13  libdispatch.dylib             	0x00000001badd5c8c _dispatch_root_queue_drain_deferred_wlh + 248 (:-1)
+14  libdispatch.dylib             	0x00000001badd56b0 _dispatch_wlh_worker_thread + 28 (:-1)
+15  libdispatch.dylib             	0x00000001badd56b0 _dispatch_workloop_worker_thread + 640 (:-1)
+16  libsystem_pthread.dylib       	0x000000018c38c238 _pthread_wqthread + 292 (:-1)
+17  libsystem_pthread.dylib       	0x000000018c38b910 start_wqthread + 8 (:-1)
+
+Thread 6 name:
+Thread 6:
+0   ???                           	0x0000000193f922b0 0x0 + 6777545392
+1   Foundation                    	0x000000018c9610f4 -[NSString(NSPathUtilities) pathExtension] + 284 (:-1)
+2   AXCoreUtilities               	0x00000001959439c0 -[AXCodeItem _cacheLazyProperties] + 204 (:-1)
+3   AXCoreUtilities               	0x00000001959438b0 -[AXCodeItem type] + 40 (:-1)
+4   AXCoreUtilities               	0x0000000195943dec -[AXCodeItem isAccessibilityBundle] + 16 (:-1)
+5   AXCoreUtilities               	0x00000001959412f0 -[AXCodeLoader imageMonitor:didAddImage:] + 80 (:-1)
+6   AXCoreUtilities               	0x000000019593cab4 -[_AXDyldImageMonitor _dyldDidAddImage:] + 176 (:-1)
+7   AXCoreUtilities               	0x000000019593cbc4 -[_AXDyldImageMonitor _processNewlyLoadedImages] + 168 (:-1)
+8   libdispatch.dylib             	0x00000001badc1ccc _dispatch_call_block_and_release + 32 (:-1)
+9   libdispatch.dylib             	0x00000001baddbfb4 _dispatch_client_callout + 16 (:-1)
+10  libdispatch.dylib             	0x00000001badca87c _dispatch_continuation_invoke_inline + 240 (:-1)
+11  libdispatch.dylib             	0x00000001badca87c _dispatch_continuation_pop_inline + 276 (:-1)
+12  libdispatch.dylib             	0x00000001badca87c _dispatch_lane_drain + 604 (:-1)
+13  libdispatch.dylib             	0x00000001badca87c _dispatch_lane_serial_drain + 644 (:-1)
+14  libdispatch.dylib             	0x00000001badcb470 _dispatch_lane_invoke2 + 56 (:-1)
+15  libdispatch.dylib             	0x00000001badcb470 _dispatch_queue_class_invoke + 264 (:-1)
+16  libdispatch.dylib             	0x00000001badcb470 _dispatch_lane_invoke + 312 (:-1)
+17  libdispatch.dylib             	0x00000001badd5c8c _dispatch_root_queue_drain_deferred_wlh + 248 (:-1)
+18  libdispatch.dylib             	0x00000001badd56b0 _dispatch_wlh_worker_thread + 28 (:-1)
+19  libdispatch.dylib             	0x00000001badd56b0 _dispatch_workloop_worker_thread + 640 (:-1)
+20  libsystem_pthread.dylib       	0x000000018c38c238 _pthread_wqthread + 292 (:-1)
+21  libsystem_pthread.dylib       	0x000000018c38b910 start_wqthread + 8 (:-1)
+
+Thread 7 name:
+Thread 7:
+0   libxpc.dylib                  	0x000000018c40bad0 _xpc_dictionary_dispose + 48 (:-1)
+1   libxpc.dylib                  	0x000000018c42e90c _xpc_dispose + 140 (:-1)
+2   libxpc.dylib                  	0x000000018c42e90c -[OS_xpc_object dealloc] + 164 (:-1)
+3   libobjc.A.dylib               	0x000000018c257418 AutoreleasePoolPage::releaseUntil(objc_object**) + 204 (:-1)
+4   libobjc.A.dylib               	0x000000018c2570b4 void AutoreleasePoolPage::popPage<false>(void*, AutoreleasePoolPage*, objc_object**) + 12 (:-1)
+5   libobjc.A.dylib               	0x000000018c2570b4 AutoreleasePoolPage::pop(void*) + 220 (:-1)
+6   libobjc.A.dylib               	0x000000018c2570b4 objc_autoreleasePoolPop + 244 (:-1)
+7   libdispatch.dylib             	0x00000001bade0398 _dispatch_mach_msg_invoke_with_mach + 192 (:-1)
+8   libdispatch.dylib             	0x00000001bade0398 _dispatch_mach_msg_async_reply_invoke + 244 (:-1)
+9   libdispatch.dylib             	0x00000001badca710 _dispatch_continuation_pop_inline + 120 (:-1)
+10  libdispatch.dylib             	0x00000001badca710 _dispatch_lane_drain + 240 (:-1)
+11  libdispatch.dylib             	0x00000001badca710 _dispatch_lane_serial_drain + 280 (:-1)
+12  libdispatch.dylib             	0x00000001badcb470 _dispatch_lane_invoke2 + 56 (:-1)
+13  libdispatch.dylib             	0x00000001badcb470 _dispatch_queue_class_invoke + 264 (:-1)
+14  libdispatch.dylib             	0x00000001badcb470 _dispatch_lane_invoke + 312 (:-1)
+15  libdispatch.dylib             	0x00000001badd5c8c _dispatch_root_queue_drain_deferred_wlh + 248 (:-1)
+16  libdispatch.dylib             	0x00000001badd56b0 _dispatch_wlh_worker_thread + 28 (:-1)
+17  libdispatch.dylib             	0x00000001badd56b0 _dispatch_workloop_worker_thread + 640 (:-1)
+18  libsystem_pthread.dylib       	0x000000018c38c238 _pthread_wqthread + 292 (:-1)
+19  libsystem_pthread.dylib       	0x000000018c38b910 start_wqthread + 8 (:-1)
+
+Thread 8:
+
+Thread 9:
+
+Thread 10:
+
+
+Thread 0 crashed with ARM Thread State (64-bit):
+    x0: 0x000000011c339511   x1: 0x0000000008000100   x2: 0x0000000000000001   x3: 0x0000000000000000
+    x4: 0x0000000000000276   x5: 0x0000000000000092   x6: 0x0000000000000000   x7: 0x00000001f9c32960
+    x8: 0x00000001f7433000   x9: 0xbebaf2850f7000ca  x10: 0x0000000000000005  x11: 0x000000000000003f
+   x12: 0x00000000000de800  x13: 0x000000011c1eeb70  x14: 0x01000001f9c69ee9  x15: 0x00000001f9c69ee8
+   x16: 0x000000019b7fa778  x17: 0x000000018c48be34  x18: 0x0000000000000000  x19: 0x000000011c339500
+   x20: 0x000000011c2e6760  x21: 0x000000016bcddc28  x22: 0x000000011c0c8600  x23: 0x0000000104b1ccd0
+   x24: 0x000000011c114dc0  x25: 0x0000000104b2a600  x26: 0x00000001f9cd7000  x27: 0x0000000000000001
+   x28: 0x000000011c1f2600   fp: 0x000000016bcddb10   lr: 0x00000001918072d8
+    sp: 0x000000016bcddad0   pc: 0x00000001918072d8 cpsr: 0x60001000
+   esr: 0xf2000000 (Breakpoint) brk 0
+
+
+Binary Images:
+        0x104120000 -         0x104267fff Runner arm64  <4161053e28873624a51e7564ab977820> /private/var/containers/Bundle/Application/7986B3C7-FA30-4B5F-8C12-16C85484DFBE/Runner.app/Runner
+        0x104308000 -         0x104313fff libobjc-trampolines.dylib arm64e  <d3d14282bd223f3ba20146a300aeef3e> /private/preboot/Cryptexes/OS/usr/lib/libobjc-trampolines.dylib
+        0x104350000 -         0x104367fff GAXClient arm64e  <0991a9d7eb85361ba289535b2404c41a> /System/Library/AccessibilityBundles/GAXClient.bundle/GAXClient
+        0x104410000 -         0x10441ffff flutter_local_notifications arm64  <a66299b009853a7ab55149a13940940f> /private/var/containers/Bundle/Application/7986B3C7-FA30-4B5F-8C12-16C85484DFBE/Runner.app/Frameworks/flutter_local_notifications.framework/flutter_local_notifications
+        0x104f3c000 -         0x105793fff Flutter arm64  <4c4c444f55553144a1ad617e685fe335> /private/var/containers/Bundle/Application/7986B3C7-FA30-4B5F-8C12-16C85484DFBE/Runner.app/Frameworks/Flutter.framework/Flutter
+        0x18c254000 -         0x18c2a1a77 libobjc.A.dylib arm64e  <377f9f281c743aed8dd871b4361f3e39> /usr/lib/libobjc.A.dylib
+        0x18c2d3000 -         0x18c38a8d7 dyld arm64e  <17f02809e0e132f4862efacde862b8de> /usr/lib/dyld
+        0x18c38b000 -         0x18c3971e7 libsystem_pthread.dylib arm64e  <32e283032aad31669d1170e8bcf8e076> /usr/lib/system/libsystem_pthread.dylib
+        0x18c3ea000 -         0x18c44b4af libxpc.dylib arm64e  <9ba91df039a53c28b96ebe2463c5c793> /usr/lib/system/libxpc.dylib
+        0x18c44c000 -         0x18c930327 CoreFoundation arm64e  <d79f14d9f9483cd8b0d1eb66b9b8cf94> /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+        0x18c931000 -         0x18da33a23 Foundation arm64e  <e623eebd082f32afbfc7f1dc83ae62dd> /System/Library/Frameworks/Foundation.framework/Foundation
+        0x1905a2000 -         0x1925f0ed3 UIKitCore arm64e  <58942358b42d383b903248516012fb92> /System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore
+        0x195913000 -         0x195a8b1af AXCoreUtilities arm64e  <b2b14796b8973b358d70aa9d001060b9> /System/Library/PrivateFrameworks/AXCoreUtilities.framework/AXCoreUtilities
+        0x19b763000 -         0x19b82f907 BaseBoard arm64e  <30d1ab6a31323596bbfb2e737f930718> /System/Library/PrivateFrameworks/BaseBoard.framework/BaseBoard
+        0x19b830000 -         0x19b8d1d17 BoardServices arm64e  <42c2ab2231c93b06b7bf612b5333b3e8> /System/Library/PrivateFrameworks/BoardServices.framework/BoardServices
+        0x1b46d6000 -         0x1b478e3c7 FrontBoardServices arm64e  <ac3e3b80688c353097ae5b58e1510b21> /System/Library/PrivateFrameworks/FrontBoardServices.framework/FrontBoardServices
+        0x1badc0000 -         0x1bae06dd7 libdispatch.dylib arm64e  <84b7e81db830384fa10396323c6f5189> /usr/lib/system/libdispatch.dylib
+        0x238ce0000 -         0x238ce7ea3 GraphicsServices arm64e  <94d8382e73c73bc48357a25a79687d11> /System/Library/PrivateFrameworks/GraphicsServices.framework/GraphicsServices
+        0x24838e000 -         0x2483cb2db libsystem_kernel.dylib arm64e  <26ffa9065aca39bf8f7c94fe9ab8c657> /usr/lib/system/libsystem_kernel.dylib
+
+EOF
